@@ -7,6 +7,10 @@ class Tokenizer:
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
+    @property
+    def eos_token_id(self)->int:
+        return self.tokenizer.eos_token_id
+
     def encode(self,text:str) -> list[int]:
         return self.tokenizer.encode(text)
     

@@ -7,6 +7,6 @@ class ModelLoader:
         self.model= None
     
     def load_model(self):
-        self.model = AutoModelForCausalLM.from_pretrained(self.model_name,torch_dtype=torch.float16,device_map="auto", low_cpu_mem_usage=True)
+        self.model = AutoModelForCausalLM.from_pretrained(self.model_name,dtype=torch.float16,device_map="auto", low_cpu_mem_usage=True)
         self.model.eval()
         return self
